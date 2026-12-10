@@ -20,8 +20,6 @@ class RegistrationController extends Controller
             throw ValidationException::withMessages(['race_id' => 'This race is full.']);
         }
 
-        $international = $data['runner_type'] === 'international';
-
         $registration = Registration::create([
             'reference' => 'SIM-'.strtoupper(Str::random(8)),
             'full_name' => $data['full_name'],
@@ -31,9 +29,9 @@ class RegistrationController extends Controller
             'runner_type' => $data['runner_type'],
             'payment_option' => $data['payment_option'],
             'payment_method' => $data['payment_method'],
-            'currency' => $international ? 'USD' : 'TZS',
+            'currency' => 'TZS',
             // Prices are always calculated on the server, never trusted from the browser.
-            'total_amount' => $race->priceFor($data['runner_type']),
+            'total_amount' => $race->priceFor(),
         ]);
 
         return redirect()->away($payments->start($registration));

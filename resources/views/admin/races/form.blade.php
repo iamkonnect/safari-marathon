@@ -26,12 +26,8 @@
                 <input id="entry_cap" name="entry_cap" type="number" min="1" value="{{ old('entry_cap', $race->entry_cap) }}">
             </div>
             <div>
-                <label for="price_tzs">Resident price (TZS)</label>
+                <label for="price_tzs">Entry price (TZS)</label>
                 <input id="price_tzs" name="price_tzs" type="number" min="0" value="{{ old('price_tzs', $race->price_tzs) }}" required>
-            </div>
-            <div>
-                <label for="price_usd">International price (USD)</label>
-                <input id="price_usd" name="price_usd" type="number" min="0" value="{{ old('price_usd', $race->price_usd) }}" required>
             </div>
             <div>
                 <label for="sort">Display order</label>

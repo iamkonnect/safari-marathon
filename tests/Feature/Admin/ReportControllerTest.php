@@ -20,7 +20,6 @@ class ReportControllerTest extends TestCase
             'name' => 'City Run',
             'distance_km' => 10,
             'price_tzs' => 50000,
-            'price_usd' => 50,
             'active' => true,
             'sort' => 2,
         ]);

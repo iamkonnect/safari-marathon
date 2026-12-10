@@ -23,7 +23,6 @@ class DashboardControllerTest extends TestCase
             'name' => 'Family Fun Run',
             'distance_km' => 5,
             'price_tzs' => 25000,
-            'price_usd' => 25,
             'active' => true,
             'sort' => 3,
         ]);

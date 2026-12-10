@@ -22,7 +22,6 @@ class RaceControllerTest extends TestCase
                 'name' => 'Trail Run',
                 'distance_km' => 15,
                 'price_tzs' => 40000,
-                'price_usd' => 40,
                 'entry_cap' => 120,
                 'active' => 1,
                 'sort' => 4,
@@ -40,6 +39,13 @@ class RaceControllerTest extends TestCase
         ]);
         $this->assertNotSame(999, $race->id);
         $this->assertNotSame('2000-01-01 00:00:00', $race->created_at->format('Y-m-d H:i:s'));
+        $this->assertDatabaseHas('races', ['id' => $race->id, 'price_tzs' => 40000]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.races.create'))
+            ->assertOk()
+            ->assertSee('Entry price (TZS)')
+            ->assertDontSee('USD');
     }
 
     public function test_super_admin_can_deactivate_a_race_without_deleting_registration_history(): void
@@ -49,7 +55,6 @@ class RaceControllerTest extends TestCase
             'name' => 'Half Marathon',
             'distance_km' => 21.1,
             'price_tzs' => 70000,
-            'price_usd' => 75,
             'active' => true,
             'sort' => 1,
         ]);
@@ -73,7 +78,6 @@ class RaceControllerTest extends TestCase
                 'name' => 'Half Marathon',
                 'distance_km' => 21.1,
                 'price_tzs' => 70000,
-                'price_usd' => 75,
                 'entry_cap' => null,
                 'active' => 0,
                 'sort' => 1,
@@ -94,7 +98,6 @@ class RaceControllerTest extends TestCase
                 'name' => 'Invalid Race',
                 'distance_km' => 5,
                 'price_tzs' => -1,
-                'price_usd' => 20,
                 'sort' => 1,
             ])
             ->assertRedirect(route('admin.races.create'))

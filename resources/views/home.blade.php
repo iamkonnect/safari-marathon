@@ -17,7 +17,7 @@
         <h1>Run where the safari begins.</h1>
         <p>A marathon at the foot of Mount Meru, in the gateway city to Serengeti, Ngorongoro and Kilimanjaro. Run in the morning, be on safari by afternoon.</p>
         <p style="margin-top:28px"><a class="btn" href="#reg">Register now</a><a class="btn o" href="#cat">View races</a></p>
-        <div class="facts"><div><b>21.1 · 10 · 5</b>km races</div><div><b>TZS &amp; USD</b>pricing</div><div><b>Mobile money</b>+ cards</div></div>
+        <div class="facts"><div><b>21.1 · 10 · 5</b>km races</div><div><b>TZS</b>pricing</div><div><b>Mobile money</b>+ cards</div></div>
     </div>
 </div>
 
@@ -33,8 +33,7 @@
             <div class="card">
                 <div class="km">{{ rtrim(rtrim(number_format($race->distance_km, 1), '0'), '.') }}<small> km</small></div>
                 <h3>{{ $race->name }}</h3>
-                <div class="price"><span>Resident</span><b>TZS {{ number_format($race->price_tzs) }}</b></div>
-                <div class="price"><span>International</span><b>US$ {{ number_format($race->price_usd) }}</b></div>
+                <div class="price"><span>Entry fee</span><b>TZS {{ number_format($race->price_tzs) }}</b></div>
             </div>
         @endforeach
     </div>
@@ -123,16 +122,15 @@
 <footer><div class="wrap">{{ $sections['footer']->body ?? '' }}</div></footer>
 
 <script>
-const races = @json($races->mapWithKeys(fn ($r) => [$r->id => ['name' => $r->name, 'tzs' => $r->price_tzs, 'usd' => $r->price_usd]]));
+const races = @json($races->mapWithKeys(fn ($r) => [$r->id => ['name' => $r->name, 'tzs' => $r->price_tzs]]));
 const $ = id => document.getElementById(id);
 function calc() {
-    const intl = $('rtype').value === 'international', k = intl ? 'usd' : 'tzs';
-    const fmt = v => intl ? 'US$ ' + v : 'TZS ' + v.toLocaleString('en-US');
-    const r = races[$('race').value], rp = r[k];
-    $('a').textContent = r.name; $('ap').textContent = fmt(rp);
-    $('t').textContent = fmt(rp);
+    const race = races[$('race').value];
+    const price = 'TZS ' + race.tzs.toLocaleString('en-US');
+    $('a').textContent = race.name; $('ap').textContent = price;
+    $('t').textContent = price;
 }
-['race', 'rtype'].forEach(i => $(i).addEventListener('change', calc));
+$('race').addEventListener('change', calc);
 calc();
 </script>
 @endsection

@@ -12,13 +12,13 @@ class MarathonContentSeeder extends Seeder
     public function run(): void
     {
         foreach ([
-            ['Half Marathon', 21.1, 70000, 75, 1],
-            ['City Run', 10, 50000, 50, 2],
-            ['Family Fun Run', 5, 25000, 25, 3],
-        ] as [$name, $km, $tzs, $usd, $sort]) {
+            ['Half Marathon', 21.1, 70000, 1],
+            ['City Run', 10, 50000, 2],
+            ['Family Fun Run', 5, 25000, 3],
+        ] as [$name, $km, $tzs, $sort]) {
             Race::updateOrCreate(
                 ['name' => $name],
-                ['distance_km' => $km, 'price_tzs' => $tzs, 'price_usd' => $usd, 'sort' => $sort],
+                ['distance_km' => $km, 'price_tzs' => $tzs, 'sort' => $sort],
             );
         }
 

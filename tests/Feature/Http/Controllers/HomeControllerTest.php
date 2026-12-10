@@ -30,7 +30,10 @@ class HomeControllerTest extends TestCase
             ->assertSee('City Run')
             ->assertSee('10')
             ->assertSee('Family Fun Run')
-            ->assertSee('5');
+            ->assertSee('5')
+            ->assertSee('TZS')
+            ->assertDontSee('USD')
+            ->assertDontSee('US$');
     }
 
     public function test_active_partner_logos_are_sorted_and_displayed_before_the_footer(): void
