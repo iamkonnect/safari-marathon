@@ -31,6 +31,7 @@ class MarathonContentSeeder extends Seeder
             ['how', 'How it works', 'Register, choose your distance, pay your way, get your pass.'],
             ['terms', 'Terms & conditions', 'The organiser’s legal text goes here.'],
             ['footer', 'Footer', '© Safari International Marathon · Arusha, Tanzania'],
+            ['hero', 'Homepage hero image', null],
         ] as [$key, $title, $body]) {
             Section::updateOrCreate(['key' => $key], ['title' => $title, 'body' => $body]);
         }

@@ -10,8 +10,18 @@
     </nav>
 </div>
 
-<div class="hero">
-    @include('partials.hero-art')
+<div @class(['hero', 'has-image' => $sections['hero']->image_path ?? false])>
+    @if ($sections['hero']->image_path ?? false)
+        <img
+            class="hero-photo"
+            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($sections['hero']->image_path) }}"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+        >
+    @else
+        @include('partials.hero-art')
+    @endif
     <div class="wrap">
         <div class="eyebrow">Arusha · Tanzania · Date to be announced</div>
         <h1>Run where the safari begins.</h1>

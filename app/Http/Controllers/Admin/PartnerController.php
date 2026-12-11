@@ -83,7 +83,9 @@ class PartnerController extends Controller
 
     private function storeLogo(UploadedFile $logo): string
     {
-        $path = $logo->storePublicly('partners', 'public');
+        $path = config('filesystems.disks.public.driver') === 'local'
+            ? $logo->storePublicly('partners', 'public')
+            : $logo->store('partners', 'public');
 
         if ($path === false) {
             throw new RuntimeException('Unable to store the partner logo.');
